@@ -1,0 +1,30 @@
+<configuration scan="true" scanPeriod="30 seconds">
+  <property name="LOG_PATH" value="logs" />
+  <timestamp key="bySecond" datePattern="yyyy-MM-dd_HH-mm-ss"/>
+
+  <!-- Console appender (JSON) -->
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+      <!-- Include MDC and additional fields -->
+      <customFields>{"service":"pvp-service","env":"dev"}</customFields>
+    </encoder>
+  </appender>
+
+  <!-- Rolling file appender (JSON) -->
+  <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${LOG_PATH}/pvp-app.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <!-- daily rollover, keep 30 days -->
+      <fileNamePattern>${LOG_PATH}/pvp-app.%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+      <maxHistory>30</maxHistory>
+    </rollingPolicy>
+    <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+      <customFields>{"service":"pvp-service","env":"prod"}</customFields>
+    </encoder>
+  </appender>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE" />
+    <appender-ref ref="FILE" />
+  </root>
+</configuration>
