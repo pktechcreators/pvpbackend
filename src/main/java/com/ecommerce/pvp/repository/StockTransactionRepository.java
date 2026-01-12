@@ -1,11 +1,11 @@
-package com.ecommerce.pvp.repository;
+// package com.ecommerce.pvp.repository;
 
-import java.util.List;
+// import java.util.List;
 
-import org.springframework.data.jpa.repository.JpaRepository;
+// import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.ecommerce.pvp.entity.StockTransaction;
+// import com.ecommerce.pvp.entity.StockTransaction;
 
-public interface StockTransactionRepository extends JpaRepository<StockTransaction, Long> {
-    List<StockTransaction> findByStoreIdAndProductId(Long storeId, Long productId);
-}
+// public interface StockTransactionRepository extends JpaRepository<StockTransaction, Long> {
+//     List<StockTransaction> findByStoreIdAndProductId(Long storeId, Long productId);
+// }

@@ -9,7 +9,9 @@ import org.springframework.stereotype.Service;
 
 import com.ecommerce.pvp.auth.dtos.AdminRequest;
 import com.ecommerce.pvp.auth.model.Role;
+import com.ecommerce.pvp.entity.Admin;
 import com.ecommerce.pvp.entity.User;
+import com.ecommerce.pvp.repository.AdminRepository;
 import com.ecommerce.pvp.repository.UserRepository;
 import com.ecommerce.pvp.responseandexception.PVPException;
 import com.ecommerce.pvp.responseandexception.PvpError;
@@ -25,6 +27,9 @@ public class AuthService {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private AdminRepository adminRepository;
 
     public User createSuperAdmin(AdminRequest req) {
         // allow only if no SUPER_ADMIN exists
@@ -94,7 +99,9 @@ public class AuthService {
       String generatedUsername = usernameGenerator.generateForUserId(savedUser.getId());
 
        savedUser.setUsername(generatedUsername);
-
+        Admin adminEntity = new Admin();
+        adminEntity.setUser(savedUser);
+        adminRepository.save(adminEntity);
 
         return userRepository.save(admin);
     }

@@ -12,6 +12,7 @@
 // import com.ecommerce.pvp.dtos.StoreCreateRequest;
 // import com.ecommerce.pvp.dtos.StoreResponse;
 // import com.ecommerce.pvp.responseandexception.PvpResponse;
+// import com.ecommerce.pvp.responseandexception.PvpSuccess;
 // import com.ecommerce.pvp.service.StoreService;
 
 // @RestController
@@ -22,10 +23,15 @@
 //      private StoreService storeService;
 
 //     @PostMapping
-//     @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN')") // optional if roles are available
+//     //@PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN')") // optional if roles are available
 //     public ResponseEntity<PvpResponse> createStore(@RequestBody StoreCreateRequest req) {
 //         String principal  = SecurityContextHolder.getContext().getAuthentication().getName();// stable username
 //         StoreResponse created = storeService.createStore(principal, req);
-//         return ResponseEntity.ok(PvpResponse.success(created, null));
+//         PvpResponse body = PvpResponse.success(
+//             PvpSuccess.STOCK_ADDED,
+//             created,
+//             null
+//         );
+//         return ResponseEntity.ok(body);
 //     }
 // }
